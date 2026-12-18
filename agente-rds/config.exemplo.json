@@ -1,0 +1,10 @@
+{
+  "site": "https://chamados.exemplo.com.br/rds_agente.php",
+  "token": "COLE_AQUI",
+  "hosts": [
+    "RDSH01.empresa.local",
+    "RDSH02.empresa.local",
+    "RDSH03.empresa.local"
+  ],
+  "intervalo": 10
+}

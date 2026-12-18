@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Atende">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png">
+  <title>Atende — Central de TI</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>.brand-logo{height:56px;width:auto;display:block}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><img class="brand-logo" src="icones/icon-192.png" alt="" /><span>atende<span class="brand-dot">.</span><small>Central de TI</small></span></a>
+      <div class="workspace-label">ESPAÇO DE TRABALHO</div>
+      <nav id="navigation"></nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon">✳</span><strong>Precisa de ajuda?</strong><span>Consulte os canais de suporte da sua equipe.</span><a href="#" onclick="event.preventDefault();toast('Entre em contato com a equipe de TI.')">Falar com suporte <b>↗</b></a></div>
+        <div class="profile-mini"><span class="avatar" id="side-avatar">MC</span><span><strong id="side-name">Marina Costa</strong><small id="side-role">Colaboradora</small></span></div>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button class="mobile-menu icon-button" id="menu-toggle">☰</button><div class="breadcrumb">Workspace <span>/</span> <strong id="crumb-current">Visão geral</strong></div><div class="top-search-wrap"><input id="global-ticket-search" class="top-search-input" type="search" placeholder="Buscar chamado pelo número" aria-label="Buscar chamado pelo número" autocomplete="off"><div id="global-ticket-results" class="top-search-results" hidden></div></div><div class="top-actions"><span class="today" id="today"></span><button class="icon-button notification" title="Notificações">♧<i></i></button><div class="profile-menu-wrap"><button class="top-avatar" id="top-avatar" type="button" aria-label="Abrir opções da conta" aria-haspopup="true" aria-expanded="false">MC</button><nav class="account-menu" id="account-menu" aria-label="Opções da conta" hidden></nav></div></div></header>
+      <div class="content" id="content"></div>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modal-backdrop" hidden><section class="modal" id="modal" role="dialog" aria-modal="true"></section></div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

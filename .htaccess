@@ -1,0 +1,29 @@
+Options -Indexes
+
+# Sempre abrir o site com HTTPS (cadeado). Se o site parar de abrir depois de enviar este arquivo,
+# o certificado SSL ainda não está ativo na hospedagem: apague o bloco <IfModule mod_rewrite.c> abaixo.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Arquivos que nunca devem ser abertos pelo navegador
+<FilesMatch "^(config\.php|config\.example\.php|db\.php|mail\.php|tickets\.php|wa\.php|README\.md)$">
+  Require all denied
+</FilesMatch>
+
+# Política de privacidade: sempre inteira (código 200), como a Meta exige ao validar o app
+<Files "privacidade.php">
+  <IfModule mod_headers.c>
+    RequestHeader unset Range
+    Header unset Accept-Ranges
+  </IfModule>
+</Files>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "same-origin"
+</IfModule>

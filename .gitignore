@@ -1,0 +1,20 @@
+# Senhas do MySQL e chave de setup: nunca sobem
+config.php
+**/config.php
+
+# Token do agente RDS (só o exemplo sobe)
+agente-rds/config.json
+
+# Anexos dos chamados
+private_uploads/
+
+# Pacotes, dumps do banco e exportações
+*.zip
+*.sql
+*.sql.gz
+
+# Programas da página Ferramentas de TI (sobem direto para a hospedagem)
+private_ferramentas/*.exe*
+
+# Configuração local do Claude
+.claude/settings.local.json

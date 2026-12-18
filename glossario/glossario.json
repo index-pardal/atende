@@ -1,0 +1,39 @@
+{
+  "versao": 1,
+  "descricao": "Glossário do Atende para entender mensagens do WhatsApp sem IA. A IA só é chamada quando nenhum termo ou padrão aqui resolve a mensagem. Termos vindos da IA ou de chamados abertos entram em 'aprendidos' depois de revisão.",
+  "categorias": ["Hardware", "Software", "Acesso", "Rede", "Telefonia", "Outro"],
+  "prioridades": ["Crítica", "Alta", "Média", "Baixa"],
+  "normalizacao": {
+    "minusculas": true,
+    "sem_acento": true,
+    "remover_pontuacao": true,
+    "palavras_vazias": ["um", "uma", "o", "a", "os", "as", "de", "do", "da", "dos", "das", "para", "pro", "pra", "no", "na", "em", "por", "com", "e", "que", "esta", "está", "ta", "tá", "favor", "por favor", "pfv", "pf"]
+  },
+  "termos": [
+    {"categoria": "Hardware", "termo": "monitor", "sinonimos": ["tela", "display", "monitor de video"]},
+    {"categoria": "Hardware", "termo": "teclado", "sinonimos": ["teclado sem fio"]},
+    {"categoria": "Hardware", "termo": "mouse", "sinonimos": ["rato"]},
+    {"categoria": "Hardware", "termo": "impressora", "sinonimos": ["impressao", "imprimir", "toner", "cartucho", "scanner", "digitalizar"]},
+    {"categoria": "Hardware", "termo": "computador", "sinonimos": ["pc", "desktop", "maquina", "notebook", "laptop", "estacao", "cpu", "gabinete", "nao liga", "travou", "tela azul"]},
+    {"categoria": "Hardware", "termo": "headset", "sinonimos": ["fone", "microfone", "webcam", "camera"]},
+    {"categoria": "Software", "termo": "sistema", "sinonimos": ["programa", "aplicativo", "app", "erro no sistema", "nao abre", "trava", "travando", "instalar", "instalacao", "atualizar", "atualizacao", "licenca", "office", "excel", "word", "windows", "antivirus", "tela de erro"]},
+    {"categoria": "Acesso", "termo": "senha", "sinonimos": ["esqueci a senha", "resetar senha", "trocar senha", "bloqueado", "bloqueio", "desbloquear", "conta bloqueada"]},
+    {"categoria": "Acesso", "termo": "login", "sinonimos": ["entrar", "acessar", "acesso", "permissao", "liberar acesso", "pasta", "pasta compartilhada", "usuario", "email bloqueado", "e-mail", "email", "outlook", "conta"]},
+    {"categoria": "Rede", "termo": "rede", "sinonimos": ["internet", "wifi", "wi-fi", "wi fi", "sem internet", "cabo de rede", "conexao", "caiu", "lenta", "lento", "sinal", "vpn", "ramal de dados", "switch", "roteador"]},
+    {"categoria": "Telefonia", "termo": "telefone", "sinonimos": ["ramal", "telefonia", "voip", "ligacao", "linha", "fone fixo", "celular", "chip", "sem sinal", "mudo", "nao toca"]},
+    {"categoria": "Outro", "termo": "outro", "sinonimos": ["duvida", "informacao", "orcamento", "compra", "pedido", "contrato"]}
+  ],
+  "padroes": [
+    {"intencao": "abrir_chamado", "gatilhos": ["abre um chamado", "abrir um chamado", "abre chamado", "abrir chamado", "cria um chamado", "criar chamado", "novo chamado", "chamado para"], "extrai": ["solicitante", "descricao", "categoria"]},
+    {"intencao": "status", "gatilhos": ["status do chamado", "status", "como esta o chamado", "andamento"], "extrai": ["numero_chamado"]},
+    {"intencao": "assumir", "gatilhos": ["assumir", "eu pego", "eu fico com", "pego esse"], "extrai": ["numero_chamado"]},
+    {"intencao": "resolvido", "gatilhos": ["resolvido", "fechado", "concluido"], "extrai": ["numero_chamado"]},
+    {"intencao": "mudar_status", "gatilhos": ["triagem", "atendimento", "aguardando colaborador", "aguardando terceiro", "reabrir"], "extrai": ["numero_chamado", "status"]}
+  ],
+  "regras_de_confianca": {
+    "abrir_chamado_exige": ["solicitante encontrado em app_users, sem ambiguidade", "categoria dentro da lista fixa", "descricao com pelo menos 3 palavras uteis"],
+    "se_faltar_dado": "perguntar uma vez, em texto curto, sem chamar a IA",
+    "se_nao_resolver": "chamar a IA com este glossário no prompt e saida em JSON"
+  },
+  "aprendidos": []
+}
